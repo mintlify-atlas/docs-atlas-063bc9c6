@@ -1,5 +1,5 @@
 ---
-title: "Papelera de GastosApp: soft-delete, restauración y auto-purga"
+title: "Papelera de GastosApp: soft-delete y auto-purga en 30 días"
 sidebarTitle: "Papelera"
 description: "Los registros eliminados van a la papelera antes de borrarse. Restáuralos en un clic o deja que la auto-purga de 30 días los descarte automáticamente."
 ---
@@ -78,7 +78,7 @@ function purgePapelera(state) {
 }
 ```
 
-La purga es **silenciosa**: no muestra notificación al usuario ni requiere confirmación. Los elementos simplemente desaparecen la primera vez que se abre la app después de cumplirse los 30 días. La purga también se aplica cada vez que se importa un backup.
+La purga es **silenciosa**: no muestra notificación al usuario ni requiere confirmación. Los elementos simplemente desaparecen la primera vez que se abre la app después de cumplirse los 30 días.
 
 <Info>
   Si necesitas conservar un elemento por más de 30 días sin restaurarlo, la única opción es exportar un backup antes de que se cumpla el plazo: los elementos de la papelera se incluyen en el archivo de backup con su `deletedAt` original.

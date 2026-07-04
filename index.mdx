@@ -1,5 +1,5 @@
 ---
-title: "GastosApp: Control financiero de escritorio para empresas chilenas"
+title: "GastosApp — control financiero para empresas chilenas"
 sidebarTitle: "Inicio"
 description: "GastosApp gestiona facturas SII, gastos por caja, compromisos recurrentes e informes financieros — 100% local, sin servidor ni suscripción."
 ---
@@ -7,16 +7,16 @@ description: "GastosApp gestiona facturas SII, gastos por caja, compromisos recu
 GastosApp es una aplicación de escritorio construida con Electron + React + Vite que centraliza el control financiero de pequeñas y medianas empresas chilenas. Registra facturas SII con Notas de Crédito, controla gastos por caja, hace seguimiento de pagos pendientes, automatiza compromisos recurrentes y genera informes con gráficos — todo guardado localmente en tu equipo, sin cuenta en la nube ni conexión a internet.
 
 <CardGroup cols={2}>
-  <Card title="Introducción" icon="book-open" href="/introduction">
+  <Card title="Introducción" icon="book-open" href="introduction">
     Conoce qué es GastosApp, para quién está diseñada y qué módulos incluye.
   </Card>
-  <Card title="Instalación rápida" icon="rocket" href="/quickstart">
+  <Card title="Instalación rápida" icon="rocket" href="quickstart">
     Pon en marcha GastosApp en menos de 5 minutos con npm.
   </Card>
-  <Card title="Facturas SII" icon="file-invoice" href="/modules/facturas">
+  <Card title="Facturas SII" icon="file-invoice" href="modules/facturas">
     Registra facturas electrónicas con NC vinculadas y auto-cálculo IVA 19%.
   </Card>
-  <Card title="Compromisos recurrentes" icon="calendar-check" href="/modules/compromisos">
+  <Card title="Compromisos recurrentes" icon="calendar-check" href="modules/compromisos">
     Automatiza gastos periódicos con 6 frecuencias y seguimiento de estado.
   </Card>
 </CardGroup>
@@ -24,22 +24,22 @@ GastosApp es una aplicación de escritorio construida con Electron + React + Vit
 ## Módulos principales
 
 <CardGroup cols={3}>
-  <Card title="Dashboard" icon="chart-line" href="/modules/dashboard">
+  <Card title="Dashboard" icon="chart-line" href="modules/dashboard">
     KPIs anuales, tarjetas mensuales y gráficos de evolución.
   </Card>
-  <Card title="Gastos por Caja" icon="cash-register" href="/modules/gastos-caja">
+  <Card title="Gastos por Caja" icon="cash-register" href="modules/gastos-caja">
     Registra pagos sin factura: efectivo, débito o transferencia.
   </Card>
-  <Card title="Pagos Pendientes" icon="clock" href="/modules/pagos">
+  <Card title="Pagos Pendientes" icon="clock" href="modules/pagos">
     Semáforo verde/amarillo/rojo/azul y vista consolidada.
   </Card>
-  <Card title="Informes" icon="chart-pie" href="/modules/informes">
+  <Card title="Informes" icon="chart-pie" href="modules/informes">
     Tablas y gráficos por categoría, proveedor y período.
   </Card>
-  <Card title="Importar CSV SII" icon="file-import" href="/admin/importar-csv">
+  <Card title="Importar CSV SII" icon="file-import" href="admin/importar-csv">
     Importa el Libro de Compras SII con auto-categorización.
   </Card>
-  <Card title="Backup / Restore" icon="database" href="/admin/backup-restore">
+  <Card title="Backup / Restore" icon="database" href="admin/backup-restore">
     Exporta e importa JSON con migraciones automáticas de esquema.
   </Card>
 </CardGroup>
@@ -68,16 +68,16 @@ GastosApp es una aplicación de escritorio construida con Electron + React + Vit
 ## Referencia técnica
 
 <CardGroup cols={2}>
-  <Card title="Arquitectura" icon="sitemap" href="/technical/architecture">
+  <Card title="Arquitectura" icon="sitemap" href="technical/architecture">
     Proceso principal Electron, renderer React y store singleton.
   </Card>
-  <Card title="Modelos de datos" icon="table" href="/technical/data-models">
+  <Card title="Modelos de datos" icon="table" href="technical/data-models">
     Esquemas de GastoCaja, Factura, Proveedor y Compromiso.
   </Card>
-  <Card title="Store y estado global" icon="layer-group" href="/technical/store">
+  <Card title="Store y estado global" icon="layer-group" href="technical/store">
     useStore() — el hook singleton con localStorage y migraciones.
   </Card>
-  <Card title="Build y distribución" icon="box" href="/technical/build-distribution">
+  <Card title="Build y distribución" icon="box" href="technical/build-distribution">
     Genera instaladores para Windows, macOS y Linux.
   </Card>
 </CardGroup>

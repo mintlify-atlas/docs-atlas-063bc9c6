@@ -1,7 +1,7 @@
 ---
 title: "Control de pagos pendientes y historial de pagos realizados"
 sidebarTitle: "Pagos"
-description: "Vista consolidada de facturas y gastos sin pagar con semáforo de salud, y el historial completo de pagos con función Revivir."
+description: "Vista consolidada de facturas y gastos sin pagar con semáforo de salud por antigüedad, historial de pagos y función Revivir para revertir errores."
 ---
 
 El control de pagos en GastosApp se divide en dos vistas complementarias: **Pagos Pendientes**, que consolida en una sola tabla todos los documentos sin pagar provenientes de Facturas SII y Gastos Caja, y **Pagos Realizados**, que conserva el historial completo de todos los pagos efectuados con la posibilidad de revertirlos. Ambas vistas son accesibles desde la barra de navegación lateral y trabajan sobre los mismos datos del store.
@@ -90,8 +90,8 @@ La vista de Pagos Realizados muestra el historial completo de todos los document
 Cada fila incluye:
 
 - **Badge de origen** — identifica de dónde proviene el documento:
-  - `Factura SII` — badge en color morado/azul.
-  - `Gasto Caja` — badge en color gris/neutro.
+  - `Factura SII` — badge en color azul.
+  - `Gasto Caja` — badge en color gris.
 - Fecha de pago (en verde), fecha del documento, N° o referencia, proveedor, categoría y método de pago.
 - Columna Total con el desglose de NC si corresponde: monto bruto tachado, descuento NC en rojo y monto efectivo pagado en verde.
 
@@ -104,7 +104,7 @@ La vista incluye filtros por tipo (Todos / Facturas SII / Gastos Caja) y un camp
 El botón **Revivir** permite revertir un pago marcado por error. Al hacer clic:
 
 1. El documento vuelve a su módulo original con estado **Pendiente** (`pagado: false`).
-2. Los campos `fechaPago` y `metodoPago` se limpian del registro.
+2. El campo `fechaPago` se limpia del registro (`null`).
 3. El documento reaparece en la vista de Pagos Pendientes bajo la sección Actuales o Programados según su fecha.
 
 <Warning>

@@ -1,7 +1,7 @@
 ---
 title: "Suite de tests unitarios de GastosApp con Vitest"
 sidebarTitle: "Testing"
-description: "Documentación de la suite de tests unitarios de GastosApp: 42 tests con Vitest sobre funciones puras de format.js y compromisos.js, helper localStr y casos borde."
+description: "Suite de 42 tests unitarios de GastosApp con Vitest: cobertura de format.js y compromisos.js, helper localStr, casos borde y el bug semanal corregido."
 ---
 
 GastosApp cuenta con una suite de 42 tests unitarios ejecutados con Vitest que cubren exclusivamente funciones de lógica pura de los módulos `format.js` y `compromisos.js`. Al no depender de DOM, red ni estado global, los tests se ejecutan en entorno `node` y completan en aproximadamente 350ms. La configuración de Vitest vive en `vite.config.js` mediante la clave `test`, lo que evita un archivo de configuración adicional.
@@ -32,19 +32,19 @@ npm run test:watch
 
 | Archivo | Tests | Funciones cubiertas |
 |---|---|---|
-| `tests/format.test.js` | 22 | `formatCLP`, `formatDate`, `getPendienteHealth`, `buildNCMap`, `calcTotals`, `parseSIIDate`, `parseNumber` |
-| `tests/compromisos.test.js` | 20 | `getCompromisoStatus` — todos los estados, todas las frecuencias y casos borde del bug semanal corregido |
+| `tests/format.test.js` | 24 | `formatCLP`, `formatDate`, `getPendienteHealth`, `buildNCMap`, `calcTotals`, `parseSIIDate`, `parseNumber` |
+| `tests/compromisos.test.js` | 18 | `getCompromisoStatus` — todos los estados, todas las frecuencias y casos borde del bug semanal corregido |
 
 ---
 
 ## Helper `localStr`
 
-Los tests que trabajan con fechas relativas (como los de `getPendienteHealth` y `getCompromisoStatus`) deben generar cadenas `'YYYY-MM-DD'` que representen el día actual en hora local, no en UTC. El método estándar `d.toISOString().slice(0, 10)` convierte primero a UTC, lo que en zonas UTC-4 o UTC-5 puede retroceder la fecha un día completo y hacer que el test falle.
+Los tests de `getPendienteHealth` en `format.test.js` trabajan con fechas relativas al día actual y deben generar cadenas `'YYYY-MM-DD'` que representen el día en hora local, no en UTC. El método estándar `d.toISOString().slice(0, 10)` convierte primero a UTC, lo que en zonas UTC-4 o UTC-5 puede retroceder la fecha un día completo y hacer que el test falle.
 
-Para evitar este problema, los tests usan el helper `localStr`:
+Para evitar este problema, el describe de `getPendienteHealth` en `format.test.js` define el helper `localStr` de forma local:
 
 ```js
-// Helper usado en tests para evitar desfase UTC en zonas horarias chilenas
+// Helper local dentro de describe('getPendienteHealth') en format.test.js
 const localStr = (d) => {
   const y   = d.getFullYear()
   const m   = String(d.getMonth() + 1).padStart(2, '0')
@@ -60,7 +60,7 @@ getPendienteHealth(localStr(maniana))
 // { label: 'Programado', color: 'blue' }  ← correcto en cualquier zona horaria
 ```
 
-Este mismo patrón es el que usa `parseLocalDate` en el código de producción, asegurando consistencia entre tests y runtime.
+Los tests de `compromisos.test.js` no necesitan este helper porque usan fechas fijas (`new Date(2026, 5, 8)`) o el helper `daysFromNow` basado en `setDate`, que opera en tiempo local de forma nativa. Este mismo patrón de evitar UTC es el que usa `parseLocalDate` en el código de producción, asegurando consistencia entre tests y runtime.
 
 ---
 
