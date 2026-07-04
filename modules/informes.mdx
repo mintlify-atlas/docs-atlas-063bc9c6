@@ -1,0 +1,97 @@
+---
+title: "Informes financieros: tablas y gráficos por período en GastosApp"
+sidebarTitle: "Informes"
+description: "Analiza gastos por mes o año con tablas de categorías y proveedores, gráficos interactivos y exportación a PDF con estilos inline."
+---
+
+El módulo de Informes permite analizar los gastos de la empresa para cualquier período registrado en GastosApp. Puedes seleccionar un mes individual o un año completo y obtener un resumen detallado con KPIs globales, tablas de categorías y proveedores con porcentaje del total, y gráficos de barras interactivos. Para los informes anuales, se agrega además una tabla y un gráfico de evolución mensual. Todo el contenido del informe puede exportarse a PDF con un solo clic, generando un documento con diseño profesional listo para imprimir o archivar.
+
+---
+
+## Selector de período
+
+El selector de período se ubica en el encabezado del módulo, junto al botón de impresión. Permite elegir entre:
+
+- **Mes individual** — lista los últimos 12 meses disponibles, desde el mes actual hacia atrás. Muestra el nombre completo del mes y el año.
+- **Año completo** — lista los años para los cuales existen registros, más el año actual. Se identifican con la etiqueta `── Año XXXX completo ──`.
+
+El período seleccionado filtra todos los cálculos, tablas y gráficos de la pantalla de forma inmediata.
+
+---
+
+## Vista mensual
+
+Al seleccionar un mes individual, el informe muestra:
+
+### KPIs del período
+
+Cinco tarjetas de indicadores con los totales del mes: **Total Gastos** (con bruto tachado si hay NC), **Neto**, **IVA**, **Pagado** y **Pendiente**. Si existen Notas de Crédito en el período, aparece una tarjeta adicional con el total deducido por NC.
+
+### Tabla por categoría
+
+Lista todas las categorías con actividad en el período, ordenadas de mayor a menor total:
+
+| Columna | Descripción |
+|---|---|
+| Categoría | Nombre de la categoría con indicador de color. |
+| N° Docs | Cantidad de documentos en esa categoría. |
+| Total | Monto total neto (descontando NC). |
+| Pagado | Porción del total ya pagada. |
+| Pendiente | Porción aún sin pagar. |
+| % del Total | Participación de la categoría sobre el total del período. |
+
+La última fila muestra los totales globales del período.
+
+### Tabla top proveedores
+
+Debajo de la tabla de categorías, aparece la tabla de proveedores con las mismas columnas (Proveedor, N° Docs, Total, Pagado, Pendiente, % del Total), también ordenada de mayor a menor. Esta tabla incluye todos los proveedores con actividad en el período.
+
+---
+
+## Vista anual
+
+Al seleccionar un año completo, el informe incluye todo lo de la vista mensual más dos elementos adicionales:
+
+### Tabla de Evolución Mensual
+
+Una tabla que desglosa el año mes a mes, con columnas: **Mes**, **Total**, **Neto**, **IVA**, **Pagado**, **Pendiente** y **Docs**. La última fila muestra los totales del año. Solo se incluyen los meses con al menos un documento registrado.
+
+### BarChart agrupado de evolución
+
+Encima de la tabla de evolución mensual, aparece un gráfico de barras agrupadas (Total, Pagado, Pendiente) por mes, usando los abreviados de los nombres de meses en el eje X. El tooltip muestra el desglose en pesos chilenos al pasar el cursor sobre cada barra.
+
+---
+
+## Gráficos disponibles
+
+<CardGroup cols={2}>
+  <Card title="Barras por categoría" icon="chart-bar">
+    Gráfico de barras horizontales que muestra el total de cada categoría en el período seleccionado, ordenado de mayor a menor. Se muestran hasta 8 categorías. Útil para identificar las áreas de mayor gasto de un vistazo.
+  </Card>
+  <Card title="Barras top proveedores" icon="chart-bar">
+    Gráfico de barras horizontales con los 8 proveedores de mayor gasto en el período. El tooltip muestra el nombre completo y el monto exacto. Sirve para analizar la concentración de gasto por proveedor.
+  </Card>
+</CardGroup>
+
+Ambos gráficos se renderizan con **Recharts** y usan tooltips personalizados con montos formateados en CLP. El eje X muestra valores en miles (`$Xk`) para mayor legibilidad.
+
+---
+
+## Exportar a PDF
+
+El botón **Imprimir Informe** genera un documento HTML completo con estilos inline y lo abre en una nueva ventana del sistema para imprimir directamente desde el diálogo del navegador o de Electron, o guardarlo como PDF.
+
+El documento PDF incluye:
+
+- **Encabezado** con tipo de informe (mensual o anual), período, fecha de generación y conteo de documentos.
+- **Resumen de KPIs** en una fila de seis tarjetas: Total, Neto, IVA, Pagado, Pendiente y Documentos.
+- **Tabla Evolución Mensual** (solo en informe anual) con totales por mes.
+- **Sección Gastos por Categoría** con mini-gráfico de barras horizontales inline y tabla detallada con columnas de totales y porcentajes.
+- **Sección Detalle por Proveedor** con tabla idéntica a la de categorías pero agrupada por proveedor.
+- **Gráfico comparativo** de top proveedores y desglose por método de pago, en dos columnas.
+- **Tabla de Transacciones** con todos los documentos del período: fecha, tipo (con badge de color), N°, proveedor, categoría, neto, IVA, total y estado.
+- **Pie de página** con nombre de la app, tipo de informe y fecha.
+
+<Note>
+Cuando existen facturas vinculadas a Notas de Crédito en el período, los totales se ajustan automáticamente en todos los cálculos del informe. El monto de la NC se descuenta del total de la factura original, y la tabla de categorías y proveedores refleja siempre los montos netos reales, no los brutos. Esto aplica tanto en la vista interactiva como en el PDF exportado.
+</Note>

@@ -1,72 +1,88 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "GastosApp",
+  "theme": "almond",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#9adcec",
+    "light": "#658c9c",
+    "dark": "#2d3545"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
+  "favicon": "https://media.brand.dev/9ed47e50-5dd0-4568-9cc1-0976a9245fa7.jpg",
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "type": "github",
+      "href": "https://github.com/Davidmallega/Gastos-App"
     }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
-    ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://github.com/Davidmallega/Gastos-App"
     }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guía de Uso",
+        "groups": [
+          {
+            "group": "Primeros Pasos",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Módulos Principales",
+            "pages": [
+              "modules/dashboard",
+              "modules/facturas",
+              "modules/gastos-caja",
+              "modules/pagos",
+              "modules/compromisos",
+              "modules/informes"
+            ]
+          },
+          {
+            "group": "Administración",
+            "pages": [
+              "admin/categorias",
+              "admin/proveedores",
+              "admin/importar-csv",
+              "admin/backup-restore",
+              "admin/papelera"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Referencia Técnica",
+        "groups": [
+          {
+            "group": "Arquitectura",
+            "pages": [
+              "technical/architecture",
+              "technical/data-models",
+              "technical/store"
+            ]
+          },
+          {
+            "group": "Utilidades y API Interna",
+            "pages": [
+              "technical/utils-format",
+              "technical/utils-compromisos"
+            ]
+          },
+          {
+            "group": "Desarrollo y Distribución",
+            "pages": [
+              "technical/development",
+              "technical/testing",
+              "technical/build-distribution"
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

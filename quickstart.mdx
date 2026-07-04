@@ -1,47 +1,95 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Poner en marcha GastosApp en minutos"
+sidebarTitle: "Quickstart"
+description: "Instala GastosApp, carga datos de prueba y registra tu primer documento en menos de 5 minutos con npm y Node.js 18+."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+Esta guía te lleva desde cero hasta tener GastosApp funcionando con un año completo de datos de ejemplo cargados. Solo necesitas Node.js, npm y una terminal. Todo el proceso toma menos de 5 minutos.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+
+  <Step title="Requisitos previos">
+    Antes de comenzar, verifica que tienes instaladas las versiones correctas de Node.js y npm. GastosApp requiere **Node.js 18 o superior** y **npm 9 o superior**.
 
     ```bash
-    npm install your-package
+    node --version
+    # Debe mostrar v18.0.0 o superior
+
+    npm --version
+    # Debe mostrar 9.0.0 o superior
     ```
+
+    Si necesitas instalar o actualizar Node.js, descárgalo desde [nodejs.org](https://nodejs.org). npm se instala automáticamente junto con Node.js.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+
+  <Step title="Clonar e instalar dependencias">
+    Clona el repositorio e instala todas las dependencias con npm:
 
     ```bash
-    your-cli init
+    git clone https://github.com/Davidmallega/Gastos-App.git
+    cd Gastos-App
+    npm install
     ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
-    ```
+    La instalación descarga Electron, React, Vite, Tailwind CSS y el resto de dependencias listadas en `package.json`. No se requiere ninguna configuración adicional.
   </Step>
+
+  <Step title="Iniciar la aplicación">
+    GastosApp se puede ejecutar en dos modos según lo que necesites:
+
+    <CodeGroup>
+
+    ```bash npm run dev
+    npm run dev
+    # Servidor de desarrollo Vite → http://localhost:5173
+    ```
+
+    ```bash npm run electron:dev
+    npm run electron:dev
+    # Inicia Vite y lanza la ventana Electron simultáneamente
+    ```
+
+    </CodeGroup>
+
+    <Tip>
+      Para desarrollo web rápido usa `npm run dev`. Para probar la integración Electron completa (controles de ventana, impresión PDF) usa `npm run electron:dev`.
+    </Tip>
+  </Step>
+
+  <Step title="Cargar datos de prueba">
+    El repositorio incluye un archivo de demostración con un año completo de registros reales. Para cargarlo:
+
+    1. Abre la aplicación y navega a **Respaldo** en el menú lateral izquierdo.
+    2. Haz clic en el área de importación o arrastra el archivo `documentacion/datos_prueba_completo.json`.
+    3. Revisa el preview con el conteo de registros que se van a importar.
+    4. Confirma la importación.
+
+    El archivo carga:
+    - **15 categorías** — con sus nombres y colores configurados
+    - **12 proveedores** — con RUT, razón social y categoría asignada
+    - **~90 documentos** — facturas SII, gastos caja y Notas de Crédito del año 2025 completo más pendientes de junio 2026
+    - **4 compromisos recurrentes** — en distintos estados (Vencido, Próximo, Registrado, Pendiente)
+
+    Después de importar, el Dashboard mostrará los KPIs anuales, la grilla de tarjetas mensuales y los gráficos de evolución con datos reales.
+  </Step>
+
+  <Step title="Registrar el primer gasto">
+    Para registrar un gasto por caja manualmente:
+
+    1. En el menú lateral, haz clic en **Gastos por Caja**.
+    2. Haz clic en el botón **Nuevo gasto** en la esquina superior derecha.
+    3. Completa los campos requeridos:
+       - **Fecha** — por defecto es el día de hoy
+       - **Proveedor** — al escribir el nombre, se auto-completa la categoría si el proveedor ya existe
+       - **Categoría** — selecciona o confirma la categoría sugerida
+       - **Monto total** — ingresa el monto en pesos chilenos
+       - **Método de pago** — Efectivo, Débito o Transferencia
+    4. Activa el toggle **Con Boleta** si el gasto tiene documento de respaldo.
+    5. Haz clic en **Guardar**.
+
+    El nuevo gasto aparece en la lista con el semáforo de salud en verde (0–3 días de antigüedad) y queda disponible en **Pagos Pendientes** para marcarlo como pagado cuando corresponda.
+  </Step>
+
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+Con esto tienes GastosApp en funcionamiento. Para una configuración detallada del entorno de desarrollo, revisa la sección [Instalación](/installation).

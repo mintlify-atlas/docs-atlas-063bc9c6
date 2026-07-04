@@ -1,0 +1,108 @@
+{
+  "projectType": "saas",
+  "projectName": "GastosApp",
+  "projectDescription": "Desktop financial control application for Chilean businesses — manages SII invoices, cash expenses, recurring commitments, and financial reports, all stored locally without a server or subscription.",
+  "theme": "almond",
+  "primaryColor": "#9adcec",
+  "lightColor": "#658c9c",
+  "darkColor": "#2d3545",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guía de Uso",
+        "groups": [
+          {
+            "group": "Primeros Pasos",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Módulos Principales",
+            "pages": [
+              "modules/dashboard",
+              "modules/facturas",
+              "modules/gastos-caja",
+              "modules/pagos",
+              "modules/compromisos",
+              "modules/informes"
+            ]
+          },
+          {
+            "group": "Administración",
+            "pages": [
+              "admin/categorias",
+              "admin/proveedores",
+              "admin/importar-csv",
+              "admin/backup-restore",
+              "admin/papelera"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Referencia Técnica",
+        "groups": [
+          {
+            "group": "Arquitectura",
+            "pages": [
+              "technical/architecture",
+              "technical/data-models",
+              "technical/store"
+            ]
+          },
+          {
+            "group": "Utilidades y API Interna",
+            "pages": [
+              "technical/utils-format",
+              "technical/utils-compromisos"
+            ]
+          },
+          {
+            "group": "Desarrollo y Distribución",
+            "pages": [
+              "technical/development",
+              "technical/testing",
+              "technical/build-distribution"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Facturas SII con soporte de Notas de Crédito vinculadas y auto-cálculo IVA 19%",
+    "Gastos por Caja con o sin boleta, sin desglose de IVA",
+    "Compromisos recurrentes con 6 frecuencias y estados automáticos (Vencido, Próximo, Registrado, Impago, Pendiente, Inactivo)",
+    "Semáforo de salud para pagos pendientes (verde/amarillo/rojo/azul según antigüedad)",
+    "Importación del Libro de Compras SII (CSV latin1) con auto-categorización en 3 niveles",
+    "Informes financieros por mes o año con gráficos y exportación PDF",
+    "Backup/Restore JSON con versionado de esquema y migraciones automáticas (hasta schema v4)",
+    "Papelera con soft-delete y auto-purga a 30 días",
+    "Funciona 100% offline, sin servidor ni suscripción — datos en localStorage",
+    "Soporte de tema claro y oscuro, distribuible como instalador para Windows, macOS y Linux"
+  ],
+  "publicApiSurface": [
+    "useStore() — hook singleton de estado global (gastosCaja, facturas, compromisos, categorias, proveedores, papelera)",
+    "addGastoCaja(gasto) / updateGastoCaja(id, data) / deleteGastoCaja(id)",
+    "addFactura(factura) / addFacturas(facturas[]) / updateFactura(id, data) / deleteFactura(id)",
+    "marcarPagado(tipo, id, metodoPago, fechaPago) / revertirPago(tipo, id)",
+    "addCategoria(cat) / updateCategoria(oldName, newName) / deleteCategoria(name) / cascadeCategoriaRename(oldName, newName, scope)",
+    "addProveedor(nameOrObj) / updateProveedor(id, data) / deleteProveedor(id) / cascadeProveedorCategoria(prov, newCategoria, scope)",
+    "addCompromiso(comp) / updateCompromiso(id, data) / deleteCompromiso(id) / registrarCompromiso(id, overrides)",
+    "restaurarDePapelera(id) / eliminarDePapelera(id) / vaciarPapelera()",
+    "exportData() / importData(raw) / reloadData()",
+    "formatCLP(value) — formatea número como moneda CLP",
+    "formatDate(dateStr) / formatDateShort(dateStr) — formatea fechas en locale es-CL",
+    "calcTotals(items, ncMap?) — acumula neto/iva/total/pagado/pendiente con descuento de NC",
+    "buildNCMap(allFacturas) — construye mapa de cobertura de Notas de Crédito",
+    "getPendienteHealth(fecha, fechaVencimiento?) — retorna semáforo {label, color}",
+    "parseSIIDate(str) — convierte fecha SII DD/MM/YYYY a YYYY-MM-DD",
+    "parseNumber(str) — parsea número con separadores de miles chilenos",
+    "getCompromisoStatus(comp, today?) — retorna estado del compromiso",
+    "getStatusMeta(status) — retorna metadatos visuales del estado",
+    "getDueDateLabel(comp) — retorna etiqueta de vencimiento del compromiso"
+  ]
+}
